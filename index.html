@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sitelull – Private Site Blocker for Chrome</title>
+<meta name="description" content="Sitelull is a Chrome extension that blocks distracting sites and keywords, all day or on a schedule. Free and unlimited. No tracking. Sitelull Pro is a $12 one-time purchase.">
+<link rel="canonical" href="https://playbeardev.github.io/sitelull-site/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-128.png">
+<meta name="theme-color" content="#6a4bc4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sitelull – Private Site Blocker">
+<meta property="og:description" content="Block distracting sites and keywords, all day or on a schedule. Free and unlimited. No tracking.">
+<meta property="og:url" content="https://playbeardev.github.io/sitelull-site/">
+<meta property="og:image" content="https://playbeardev.github.io/sitelull-site/img/promo-440x280.png">
+<style>
+:root{--ink:#221a3d;--muted:#5b5475;--accent:#6a4bc4;--accent-d:#553aa8;--bg:#f6f3fd;--card:#fff;--line:#e4def3;--ok:#1d7a46}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent-d)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px}
+header.top nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+header.top nav a:hover{color:var(--accent-d)}
+.hero{background:linear-gradient(180deg,#efe9fc 0%,var(--bg) 100%);padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+h1{font-size:44px;line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+.status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.status b{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:#e0a100;flex:none}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent-d)}
+.small{font-size:14px;color:var(--muted)}
+.shot{border-radius:14px;box-shadow:0 18px 50px rgba(74,50,160,.18);border:1px solid var(--line);background:#fff}
+section{padding:56px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);margin:0 0 28px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{position:relative;padding-left:26px;margin:0 0 10px}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--accent);box-shadow:0 12px 36px rgba(74,50,160,.12)}
+.plan .name{font-weight:700;font-size:20px}
+.plan .amount{font-size:40px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
+.plan .amount span{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan ul{margin:16px 0 20px}
+.plan .btn{text-align:center;margin-top:auto}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;vertical-align:middle;margin-left:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 20px}
+ol.steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:10px}
+ol.steps p{margin:0;color:var(--muted);font-size:15px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin-top:22px}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer nav a{margin:0 16px 0 0}
+footer .tm{margin-top:12px}
+@media (max-width:860px){
+  .hero{padding:36px 0 28px}
+  .hero-grid,.two,.price-grid,.gallery{grid-template-columns:1fr}
+  .cards,ol.steps{grid-template-columns:1fr}
+  h1{font-size:34px}
+  h2{font-size:25px}
+  section{padding:40px 0}
+  header.top nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:420px){
+  header.top nav{display:none}
+  .status{border-radius:12px;align-items:flex-start}
+  .status .dot{margin-top:.5em}
+  h1{font-size:30px}
+  .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon-128.png" width="36" height="36" alt="">Sitelull</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#get">Get it</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status"><span class="dot"></span><span><b>Coming soon to the Chrome Web Store</b> (in review)</span></div>
+      <h1>Sitelull – Private Site Blocker</h1>
+      <p class="lead">A Chrome extension that blocks distracting sites and keywords, all day or on a schedule. Free and unlimited. No tracking: your lists stay on your device.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://buy.polar.sh/polar_cl_ewP93l0DeeRabShrNXmnKE0EJGdjWbhwsZ9F84VqPZy" rel="noopener">Get Pro – $12 one-time</a>
+        <a class="btn ghost" href="#features">See features</a>
+      </div>
+      <p class="small">Free version + optional Sitelull Pro. No subscription. Made by PlayBear.</p>
+    </div>
+    <img class="shot" src="img/1-settings.webp" width="1280" height="800" alt="Sitelull settings: lists of blocked sites and blocked keywords">
+  </div>
+</div>
+
+<section id="who">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <p class="sub">For anyone who loses time to feeds, videos or news sites and wants a blocker that doesn't watch them.</p>
+    <div class="cards">
+      <div class="card"><h3>Focus during work or study</h3><p>Block sites all day, or only on a schedule such as weekdays 9:00–17:00, or 22:30–07:00 overnight.</p></div>
+      <div class="card"><h3>Stay private</h3><p>No account, no analytics, no ads. Your lists, schedules and time counts are stored only in your browser.</p></div>
+      <div class="card"><h3>Need a firmer lock?</h3><p>Sitelull Pro adds daily time limits, strict mode and a password lock for when willpower runs low.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Free, and actually unlimited</h2>
+        <ul class="ticks">
+          <li>Block as many sites as you like: a whole site (youtube.com, including m. and www.) or just one part of it (reddit.com/r/popular).</li>
+          <li>Block keywords: any web address containing the word is blocked, on any site. Works with Korean and other non-English words too.</li>
+          <li>Block all day, or set a schedule (for example weekdays 9:00–17:00, or 22:30–07:00 overnight). The free plan has one schedule.</li>
+          <li>A calm block page instead of the rabbit hole, with a count of distractions you skipped today.</li>
+          <li>Block the site you are on in one click from the toolbar. Pause for 15 minutes when you really need to.</li>
+          <li>Export and import your settings as a file.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sitelull Pro <span class="tag">$12 once</span></h2>
+        <ul class="ticks">
+          <li><b>More schedules</b> (the free plan has one).</li>
+          <li><b>Daily time limits:</b> give a site 30 minutes a day; when it runs out, the site is blocked until midnight. Time counts only while the site is the active tab in a focused window.</li>
+          <li><b>Strict mode:</b> lock blocking for 30 minutes to 8 hours, or automatically during your scheduled hours. While it runs, blocking can't be paused or turned off and nothing can be removed. (Like every extension, Sitelull can still be removed from chrome://extensions.)</li>
+          <li><b>Password lock:</b> ask for a password before anything that loosens blocking. Only a salted hash is stored.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">One payment, no subscription. Blocking sites and keywords stays free and unlimited.</p>
+    <div class="price-grid">
+      <div class="plan">
+        <div class="name">Sitelull Free</div>
+        <div class="amount">$0</div>
+        <ul class="ticks">
+          <li>Unlimited blocked sites and keywords</li>
+          <li>One schedule, or block all day</li>
+          <li>Calm block page with a daily skipped count</li>
+          <li>One-click block from the toolbar, 15-minute pause</li>
+          <li>Export and import settings</li>
+        </ul>
+        <span class="small">Install from the Chrome Web Store — coming soon (in review).</span>
+      </div>
+      <div class="plan pro">
+        <div class="name">Sitelull Pro</div>
+        <div class="amount">$12 <span>one-time</span></div>
+        <ul class="ticks">
+          <li>Everything in Free</li>
+          <li>More schedules</li>
+          <li>Daily time limits per site</li>
+          <li>Strict mode</li>
+          <li>Password lock</li>
+          <li>Lifetime license key, delivered by email</li>
+        </ul>
+        <a class="btn primary" href="https://buy.polar.sh/polar_cl_ewP93l0DeeRabShrNXmnKE0EJGdjWbhwsZ9F84VqPZy" rel="noopener">Get Pro – $12</a>
+      </div>
+    </div>
+    <p class="small" style="margin-top:16px">Prices in US dollars. Checkout, payment and any applicable sales tax/VAT are handled by <a href="https://polar.sh" rel="noopener">Polar</a>, our merchant of record.</p>
+  </div>
+</section>
+
+<section id="get" class="alt">
+  <div class="wrap">
+    <h2>How you get it</h2>
+    <p class="sub">Sitelull is a browser extension. Pro is unlocked with a license key.</p>
+    <ol class="steps">
+      <li><h3>Install Sitelull</h3><p>Sitelull is coming soon to the Chrome Web Store (currently in review). The free version needs no account and no sign-up.</p></li>
+      <li><h3>Buy Pro (optional)</h3><p>Pay $12 once on Polar's secure checkout. Polar, our merchant of record, emails your Sitelull Pro license key right after purchase.</p></li>
+      <li><h3>Paste your key</h3><p>Open Sitelull's settings and paste the key under “Sitelull Pro”. Pro features unlock right away.</p></li>
+    </ol>
+    <div class="note">
+      <p>To activate, Sitelull sends your license key to Polar to confirm it, then re-checks about once a week. Pro keeps working offline for 30 days after the last successful check. This license check is the only network request Sitelull ever makes.</p>
+      <p>If you buy Pro before Sitelull appears in the Chrome Web Store, keep the email with your key — you can paste it in as soon as you install.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Rendered from the real extension. The site names shown are made-up examples.</p>
+    <div class="gallery">
+      <figure><img class="shot" src="img/2-block-page.webp" width="1280" height="800" loading="lazy" alt="Sitelull block page: Take a breath, this site is blocked right now"><figcaption>A calm pause instead of the rabbit hole.</figcaption></figure>
+      <figure><img class="shot" src="img/4-popup.webp" width="1280" height="800" loading="lazy" alt="Sitelull toolbar popup with a Block this site button and Pause 15 min"><figcaption>Block the site you are on in one click.</figcaption></figure>
+      <figure><img class="shot" src="img/3-pro.webp" width="1280" height="800" loading="lazy" alt="Sitelull Pro settings: daily time limits, strict mode and password lock"><figcaption>Pro: daily time limits, strict mode, password lock.</figcaption></figure>
+      <figure><img class="shot" src="img/5-privacy.webp" width="1280" height="800" loading="lazy" alt="Sitelull privacy settings and backup options"><figcaption>No account. No tracking. Your lists stay in your browser.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="alt">
+  <div class="wrap two">
+    <div>
+      <h2>Private by design</h2>
+      <ul class="ticks">
+        <li>No account. No analytics. No ads. No remote code.</li>
+        <li>Sitelull never reads page content. It compares web addresses with your lists inside the browser, using Chrome's built-in blocking engine (declarativeNetRequest).</li>
+        <li>Your lists, schedules and time counts are stored only in your browser. They are never synced and never sent to us.</li>
+        <li>At install, Sitelull only asks to “block content on any page”. It asks for access to a site only when you block or time-limit that site, one site at a time.</li>
+      </ul>
+      <p><a href="https://policy.playbear.cloud/?v2=sitelull" rel="noopener">Read the Sitelull privacy policy</a></p>
+    </div>
+    <div>
+      <h2>Honest notes</h2>
+      <ul class="ticks">
+        <li>Built by PlayBear, a one-person studio, with AI assistance (Anthropic's Claude) for code and text.</li>
+        <li>Every release is tested automatically: a test suite installs the extension in a real Chromium browser and checks blocking by site and keyword, schedules, time limits, strict mode, the password lock, license checks, saved settings and the Korean interface.</li>
+        <li>Interface languages: English and Korean.</li>
+        <li>This website uses no cookies, no tracking and no third-party scripts or fonts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Support &amp; refunds</h2>
+    <p class="sub" style="margin-bottom:10px">Questions, problems, or want a refund? Email <a href="mailto:playbot204@gmail.com">playbot204@gmail.com</a> with the email address you used at checkout, and we'll reply personally. Payments and refunds are processed by Polar, our merchant of record.</p>
+    <p class="small">Publisher: PlayBear.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PlayBear · Sitelull</span>
+    <nav aria-label="Footer">
+      <a href="https://policy.playbear.cloud/?v2=sitelull" rel="noopener">Privacy policy</a>
+      <a href="mailto:playbot204@gmail.com">Contact</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+  <div class="wrap tm"><span class="small">Chrome is a trademark of Google LLC. Sitelull is not affiliated with or endorsed by Google.</span></div>
+</footer>
+</body>
+</html>
